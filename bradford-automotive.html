@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bradford Automotive and Sons — Provo, Utah Auto Repair</title>
+<meta name="description" content="Bradford Automotive and Sons — honest, family-run auto repair serving Provo, Utah since 1983. Located at 816 N 700 E. Call (801) 377-7587.">
+<style>
+/*
+  ================================================================
+  BRADFORD AUTOMOTIVE AND SONS — PROVO, UTAH
+  1958 Corvette Classic Garage Style
+  Single-file landing page — all CSS, HTML, and JS here.
+  ================================================================
+*/
+
+:root {
+  --red:          #B91C1C;
+  --red-dark:     #7F1D1D;
+  --red-light:    #EF4444;
+  --cream:        #FFFBF0;
+  --cream2:       #F5EDD6;
+  --cream3:       #EDE0C4;
+  --chrome:       #9CA3AF;
+  --chrome-light: #D1D5DB;
+  --black:        #111111;
+  --black2:       #1C1C1C;
+  --black3:       #252525;
+  --white:        #FFFFFF;
+  --gold:         #B45309;
+  --gold-light:   #D97706;
+  --text-dark:    #1C1C1C;
+  --text-mid:     #4B4B4B;
+  --shadow:       rgba(0,0,0,0.35);
+  --sans:         -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --serif:        Georgia, 'Times New Roman', serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--text-dark);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   NAV
+   ================================================================ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--black);
+  border-bottom: 3px solid var(--red);
+  padding: 0 1.5rem;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: var(--serif); font-size: 1rem;
+  color: var(--cream); text-decoration: none; letter-spacing: 0.03em;
+}
+.nav-brand span { color: var(--red-light); }
+.nav-links {
+  display: flex; gap: 1.5rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--chrome); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-phone {
+  color: var(--chrome-light); font-size: 0.88rem;
+  letter-spacing: 0.04em; text-decoration: none; font-weight: 600;
+}
+.nav-phone:hover { color: var(--red-light); }
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero {
+  min-height: 92vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 5rem 2rem 7rem;
+  background: var(--black2);
+  position: relative; overflow: hidden;
+}
+/* Subtle grid lines — vintage graph paper feel */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(185,28,28,0.2) 0%, transparent 65%),
+    repeating-linear-gradient(0deg, transparent, transparent 44px, rgba(255,255,255,0.018) 44px, rgba(255,255,255,0.018) 45px),
+    repeating-linear-gradient(90deg, transparent, transparent 44px, rgba(255,255,255,0.018) 44px, rgba(255,255,255,0.018) 45px);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 0.65rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--chrome-light); opacity: 0.85; margin-bottom: 1.75rem;
+  border: 1px solid rgba(255,255,255,0.18); padding: 0.35rem 1.1rem; border-radius: 2px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 700; line-height: 0.88;
+  color: var(--cream);
+  text-shadow: 0 3px 28px rgba(185,28,28,0.45);
+  margin-bottom: 0.4rem;
+  position: relative;
+}
+.hero-and {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  color: var(--red-light);
+  display: block; line-height: 1.1; margin-bottom: 0.2rem;
+}
+.hero-sons {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+  color: var(--chrome-light); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.hero-auto {
+  font-family: var(--serif);
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  color: var(--chrome); letter-spacing: 0.3em;
+  text-transform: uppercase; margin-bottom: 1.75rem;
+}
+/* Chrome rule — like a dashboard accent strip */
+.hero-rule {
+  width: 90px; height: 3px; margin: 0 auto 1.75rem;
+  background: linear-gradient(90deg, transparent, var(--red-light), var(--chrome-light), var(--red-light), transparent);
+}
+.hero-sub {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--chrome); max-width: 540px; line-height: 1.7;
+  margin: 0 auto 2.75rem;
+}
+.hero-ctas {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+}
+/* CTA Buttons */
+.btn-call {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--red); color: var(--white);
+  font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 0.9rem 2.1rem; border-radius: 3px;
+  text-decoration: none; border: 2px solid var(--red);
+  transition: all 0.2s; box-shadow: 0 4px 14px rgba(185,28,28,0.4);
+}
+.btn-call:hover { background: var(--red-dark); border-color: var(--red-dark); box-shadow: none; }
+.btn-text {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--cream);
+  font-size: 1rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 0.9rem 2.1rem; border-radius: 3px;
+  text-decoration: none; border: 2px solid var(--chrome);
+  transition: all 0.2s;
+}
+.btn-text:hover { border-color: var(--cream); background: rgba(255,255,255,0.07); }
+.btn-map {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--chrome-light);
+  font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+  padding: 0.9rem 1.75rem; border-radius: 3px;
+  text-decoration: none; border: 2px solid rgba(255,255,255,0.22);
+  transition: all 0.2s;
+}
+.btn-map:hover { border-color: var(--chrome-light); color: var(--white); }
+@media (max-width: 520px) {
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .btn-call, .btn-text, .btn-map { width: 100%; max-width: 320px; justify-content: center; }
+}
+
+/* ================================================================
+   SECTION CHROME — shared heading styles
+   ================================================================ */
+section { padding: 5rem 2rem; }
+.sec-inner { max-width: 1100px; margin: 0 auto; }
+.sec-head { text-align: center; margin-bottom: 3.5rem; }
+.sec-eye {
+  display: block;
+  font-size: 0.64rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 0.6rem;
+}
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700; color: var(--black); letter-spacing: -0.01em;
+}
+.sec-sub {
+  margin-top: 0.7rem;
+  font-family: var(--serif); font-style: italic;
+  color: var(--text-mid); font-size: 1rem; line-height: 1.6;
+}
+
+/* ================================================================
+   SERVICES
+   ================================================================ */
+#services {
+  background: var(--cream2);
+  border-top: 4px solid var(--red);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.svc-card {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 4px; padding: 1.6rem 1.4rem;
+  border-top: 4px solid var(--red);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.svc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px var(--shadow);
+}
+.svc-icon { font-size: 1.9rem; margin-bottom: 0.75rem; }
+.svc-name {
+  font-family: var(--serif); font-size: 1.05rem;
+  font-weight: 700; color: var(--black); margin-bottom: 0.4rem;
+}
+.svc-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.55; }
+
+/* ================================================================
+   WHY BRADFORD
+   ================================================================ */
+#why { background: var(--black2); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.why-card {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-top: 4px solid var(--red);
+  padding: 1.85rem 1.6rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+.why-card:hover { background: rgba(255,255,255,0.07); }
+.why-icon { font-size: 1.9rem; margin-bottom: 0.75rem; }
+.why-title {
+  font-family: var(--serif); font-size: 1.1rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 0.5rem;
+}
+.why-body { font-size: 0.88rem; color: var(--chrome); line-height: 1.65; }
+
+/* ================================================================
+   CAPTAIN KIRK DISCOUNT
+   ================================================================ */
+#discount {
+  background: var(--black);
+  border-top: 4px solid var(--red);
+  border-bottom: 4px solid var(--red);
+}
+/* Vintage horizontal rule below heading */
+.discount-rule {
+  width: 60px; height: 3px; margin: 0.8rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--red-light), var(--chrome), var(--red-light), transparent);
+}
+.coupon-wrap {
+  max-width: 680px; margin: 0 auto; position: relative;
+}
+/* Outer shadow glow — like a lit-up dashboard display */
+.coupon-outer {
+  padding: 6px;
+  background: linear-gradient(135deg, var(--red-dark), var(--black3), var(--red-dark));
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(185,28,28,0.5), 0 20px 50px rgba(0,0,0,0.7);
+}
+.coupon {
+  background: var(--cream);
+  border-radius: 4px;
+  position: relative; overflow: hidden;
+}
+/* Vintage perforated top/bottom edges */
+.coupon::before,
+.coupon::after {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 10px,
+    var(--red-dark) 10px, var(--red-dark) 18px
+  );
+  z-index: 2;
+}
+.coupon::before { top: 0; }
+.coupon::after  { bottom: 0; }
+
+/* Coupon header — the red band at top */
+.coupon-header {
+  background: var(--red);
+  padding: 1.4rem 2rem 1.1rem;
+  text-align: center;
+  position: relative;
+  /* Subtle brushed-metal diagonal highlight */
+  background-image: linear-gradient(165deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+}
+/* Small triangular notch at bottom of header */
+.coupon-header::after {
+  content: '';
+  position: absolute; bottom: -12px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 12px solid var(--red);
+}
+.coupon-shop-tag {
+  font-size: 0.6rem; letter-spacing: 0.42em; text-transform: uppercase;
+  color: rgba(255,255,255,0.72); margin-bottom: 0.4rem;
+}
+.coupon-title {
+  font-family: var(--serif); font-size: clamp(1.7rem, 5vw, 2.4rem);
+  font-weight: 700; color: var(--white);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4), 0 0 30px rgba(255,200,150,0.2);
+  letter-spacing: 0.02em;
+}
+.coupon-subtitle {
+  font-family: var(--serif); font-style: italic;
+  font-size: 0.9rem; color: rgba(255,255,255,0.88);
+  margin-top: 0.3rem;
+}
+
+/* Coupon body */
+.coupon-body { padding: 2.75rem 2.25rem 1.5rem; }
+.coupon-intro {
+  font-family: var(--serif); font-style: italic;
+  text-align: center; font-size: 1.02rem;
+  color: var(--text-mid); margin-bottom: 2rem; line-height: 1.65;
+}
+.coupon-intro strong { font-style: normal; color: var(--red); }
+
+/* Discount tiers */
+.discount-tiers { display: grid; gap: 0.75rem; margin-bottom: 1.75rem; }
+.tier {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--cream2);
+  border: 1px solid rgba(185,28,28,0.2);
+  border-left: 6px solid var(--red);
+  border-radius: 3px; padding: 0.9rem 1.1rem;
+  transition: background 0.15s;
+}
+.tier:hover { background: var(--cream3); }
+.tier-pct {
+  font-family: var(--serif); font-size: 2rem; font-weight: 700;
+  color: var(--red); white-space: nowrap; min-width: 60px; text-align: right;
+  line-height: 1;
+}
+.tier-info { flex: 1; }
+.tier-range { font-weight: 700; font-size: 0.9rem; color: var(--black); }
+.tier-desc { font-size: 0.8rem; color: var(--text-mid); margin-top: 0.1rem; }
+
+/* Special groups box */
+.coupon-special {
+  background: var(--black2); color: var(--chrome-light);
+  border-radius: 3px; padding: 0.95rem 1.1rem;
+  font-size: 0.85rem; line-height: 1.65; margin-bottom: 1.75rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 5px solid var(--gold-light);
+  text-align: center;
+}
+.coupon-special strong { color: var(--cream); }
+
+/* Claim CTA */
+.coupon-cta-wrap { text-align: center; margin-bottom: 0.85rem; }
+.btn-coupon {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--red); color: var(--white);
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.9rem 2.25rem; border-radius: 3px;
+  border: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(185,28,28,0.45);
+  transition: all 0.2s;
+}
+.btn-coupon:hover {
+  background: var(--red-dark);
+  box-shadow: 0 2px 8px rgba(185,28,28,0.3);
+  transform: translateY(1px);
+}
+.btn-coupon:active { transform: scale(0.98); }
+.coupon-note {
+  text-align: center; font-size: 0.73rem; color: var(--text-mid);
+  font-style: italic; margin-bottom: 0.25rem;
+}
+.coupon-tracking-note {
+  text-align: center; font-size: 0.68rem; color: #999; margin-bottom: 0;
+}
+
+/* Referral code display strip */
+.coupon-code-strip {
+  margin: 1.25rem -0rem 0;
+  background: var(--black2);
+  border-top: 1px dashed rgba(0,0,0,0.25);
+  padding: 0.85rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+.coupon-code-label {
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--chrome);
+}
+.coupon-code {
+  font-family: 'Courier New', monospace; font-size: 0.82rem;
+  background: var(--black); color: var(--cream);
+  padding: 0.25rem 0.85rem; border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.15); letter-spacing: 0.18em;
+}
+
+/* Disclaimer */
+.coupon-disclaimer {
+  border-top: 1px dashed rgba(0,0,0,0.2);
+  padding: 1rem 2rem 1.25rem; margin-top: 0;
+  text-align: center; background: rgba(0,0,0,0.03);
+}
+.coupon-disclaimer p {
+  font-size: 0.7rem; color: var(--text-mid); line-height: 1.7;
+}
+
+@media (max-width: 540px) {
+  .coupon-body { padding: 2rem 1.1rem 1.25rem; }
+  .coupon-title { font-size: 1.5rem; }
+  .tier { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .tier-pct { font-size: 1.6rem; min-width: auto; }
+  .coupon-code-strip { flex-direction: column; align-items: center; }
+  .coupon-disclaimer { padding: 1rem 1.1rem 1.25rem; }
+}
+
+/* ================================================================
+   APPOINTMENT FORM
+   ================================================================ */
+#appointment {
+  background: var(--cream2);
+  border-top: 4px solid var(--red);
+}
+.form-wrap { max-width: 640px; margin: 0 auto; }
+.form-note {
+  background: var(--black2); color: var(--chrome-light);
+  border-radius: 4px; padding: 1rem 1.25rem;
+  font-size: 0.85rem; margin-bottom: 2rem; line-height: 1.65;
+  border-left: 4px solid var(--red);
+}
+.form-note a { color: var(--red-light); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-field.full { grid-column: 1 / -1; }
+label {
+  font-size: 0.77rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-mid);
+}
+.label-opt { font-weight: 400; text-transform: none; letter-spacing: 0; color: #aaa; }
+input, select, textarea {
+  background: var(--white);
+  border: 1.5px solid rgba(0,0,0,0.18);
+  border-radius: 3px; padding: 0.72rem 0.9rem;
+  font-size: 0.95rem; font-family: var(--sans);
+  color: var(--text-dark); transition: border-color 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+}
+textarea { resize: vertical; min-height: 100px; }
+.referral-hint {
+  font-size: 0.72rem; color: var(--gold); font-style: italic; margin-top: 0.2rem;
+}
+/* Highlighted referral field when auto-filled */
+.referral-active {
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 3px rgba(185,28,28,0.2) !important;
+}
+.btn-submit {
+  display: block; width: 100%;
+  background: var(--red); color: var(--white);
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 1rem; border: none; border-radius: 3px;
+  cursor: pointer; margin-top: 0.5rem;
+  transition: background 0.2s;
+  box-shadow: 0 4px 14px rgba(185,28,28,0.35);
+}
+.btn-submit:hover { background: var(--red-dark); }
+.form-disclaimer {
+  margin-top: 1rem; font-size: 0.75rem;
+  color: var(--text-mid); text-align: center; font-style: italic;
+}
+@media (max-width: 520px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  background: var(--black);
+  border-top: 4px solid var(--red);
+  padding: 3.5rem 2rem 2rem;
+  color: var(--chrome);
+}
+.ft-inner { max-width: 1100px; margin: 0 auto; }
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2.5rem; margin-bottom: 2.5rem;
+}
+.ft-brand {
+  font-family: var(--serif); font-size: 1.3rem;
+  color: var(--cream); margin-bottom: 0.3rem;
+}
+.ft-tag {
+  font-size: 0.78rem; color: #6b7280;
+  font-style: italic; line-height: 1.5;
+}
+.ft-col-title {
+  font-family: var(--serif); font-size: 0.68rem;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--red-light); margin-bottom: 0.85rem;
+}
+.ft-col p, .ft-col a {
+  font-size: 0.88rem; color: var(--chrome);
+  text-decoration: none; display: block; line-height: 1.75;
+}
+.ft-col a:hover { color: var(--cream); }
+.ft-col .ft-directions {
+  margin-top: 0.4rem; color: var(--red-light); font-size: 0.82rem;
+}
+.ft-hours-note {
+  margin-top: 0.5rem; font-size: 0.72rem;
+  color: #6b7280; font-style: italic;
+}
+.ft-copy {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 1.5rem; text-align: center;
+  font-size: 0.72rem; color: rgba(156,163,175,0.45);
+}
+</style>
+</head>
+<body>
+
+<!--
+  ================================================================
+  BRADFORD AUTOMOTIVE AND SONS — PROVO, UTAH
+  To update business details, edit the BIZ object in the <script>
+  block at the bottom of this file.
+  ================================================================
+-->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">Bradford <span>Automotive</span> &amp; Sons</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Bradford</a></li>
+      <li><a href="#discount">Captain Kirk Offer</a></li>
+      <li><a href="#appointment">Book</a></li>
+    </ul>
+    <!-- REPLACE phone below if number changes -->
+    <a class="nav-phone" href="tel:8013777587">(801) 377-7587</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-badge">Provo, Utah &nbsp;&middot;&nbsp; Est. 1983 &nbsp;&middot;&nbsp; Family-Run</p>
+  <h1>Bradford</h1>
+  <span class="hero-and">&amp; Sons</span>
+  <p class="hero-sons">Automotive</p>
+  <p class="hero-auto">816 N 700 E &nbsp;&middot;&nbsp; Provo, UT 84606</p>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">Family-run auto repair serving Provo, Utah since 1983. Honest work, fair prices, and four decades of community trust.</p>
+  <div class="hero-ctas">
+    <!-- REPLACE phone number in tel: href if it changes -->
+    <a class="btn-call" href="tel:8013777587">&#128222;&nbsp; Call Now</a>
+    <a class="btn-text" href="sms:8013777587">&#128172;&nbsp; Send a Text</a>
+    <a class="btn-map" href="https://maps.google.com/?q=816+N+700+E+Provo+UT+84606" target="_blank" rel="noopener">&#128205;&nbsp; Get Directions</a>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section id="services">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-eye">Full-Service Shop</span>
+      <h2 class="sec-title">What We Do</h2>
+      <p class="sec-sub">From a quick oil change to complex diagnostics — we keep Provo moving.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">&#128295;</div>
+        <div class="svc-name">General Repair</div>
+        <div class="svc-desc">Full-service mechanical repairs on most domestic and foreign vehicles.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#128657;</div>
+        <div class="svc-name">Diagnostics</div>
+        <div class="svc-desc">Check engine lights, drivability issues, computer scans, and fault code analysis.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#9889;</div>
+        <div class="svc-name">Electrical Systems</div>
+        <div class="svc-desc">Starters, alternators, wiring, batteries, and complex electrical diagnosis.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#128721;</div>
+        <div class="svc-name">Brakes</div>
+        <div class="svc-desc">Pad and rotor replacement, brake lines, calipers, ABS systems, and full inspections.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#128167;</div>
+        <div class="svc-name">Maintenance</div>
+        <div class="svc-desc">Oil changes, tune-ups, filters, belts, hoses, and scheduled factory maintenance.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#127988;</div>
+        <div class="svc-name">Emissions &amp; Safety</div>
+        <div class="svc-desc">Utah state emissions testing, safety inspections, and compliance repairs.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#128274;</div>
+        <div class="svc-name">Starters &amp; Charging</div>
+        <div class="svc-desc">Starter motors, alternators, charging system tests, and no-start diagnosis.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">&#128200;</div>
+        <div class="svc-name">Cooling Systems</div>
+        <div class="svc-desc">Radiators, thermostats, water pumps, coolant flushes, and overheating diagnosis.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BRADFORD -->
+<section id="why">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-eye" style="color:var(--red-light)">Our Promise</span>
+      <h2 class="sec-title" style="color:var(--cream)">Why Bradford</h2>
+      <p class="sec-sub" style="color:var(--chrome)">Not a chain. Not a franchise. Just family.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#129309;</div>
+        <div class="why-title">Honest Diagnosis</div>
+        <div class="why-body">We tell you what your car needs — not what maximizes the invoice. No upsells, no phantom repairs, no surprises.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#127968;</div>
+        <div class="why-title">Family-Run Since 1983</div>
+        <div class="why-body">Over four decades serving Provo and the surrounding BYU / UVU community. Your neighbors know us by name.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#127942;</div>
+        <div class="why-title">Local Provo Trust</div>
+        <div class="why-body">Generations of Provo families have trusted Bradford Automotive. We've earned that reputation one job at a time.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128200;</div>
+        <div class="why-title">Fair, Transparent Pricing</div>
+        <div class="why-body">We give you the full picture before work starts. No hidden labor. No parts markups you didn't agree to.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTAIN KIRK DISCOUNT -->
+<section id="discount">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-eye" style="color:var(--red-light)">Website Exclusive Offer</span>
+      <h2 class="sec-title" style="color:var(--cream)">Captain Kirk Discount</h2>
+      <div class="discount-rule"></div>
+      <p class="sec-sub" style="color:var(--chrome); margin-top:1rem">
+        A sliding-scale loyalty discount for customers who find us online.
+      </p>
+    </div>
+
+    <div class="coupon-wrap">
+      <div class="coupon-outer">
+        <div class="coupon">
+
+          <!-- Coupon header band -->
+          <div class="coupon-header">
+            <div class="coupon-shop-tag">
+              Bradford Automotive &amp; Sons &nbsp;&middot;&nbsp; Provo, Utah &nbsp;&middot;&nbsp; Est. 1983
+            </div>
+            <div class="coupon-title">&#9733;&nbsp; Captain Kirk Discount &nbsp;&#9733;</div>
+            <div class="coupon-subtitle">
+              Mention the code word when you call, text, or book online
+            </div>
+          </div>
+
+          <!-- Coupon body -->
+          <div class="coupon-body">
+            <p class="coupon-intro">
+              Say <strong>"Captain Kirk"</strong> when you call, send a text, or submit your appointment request and we'll apply a loyalty discount to your repair when eligible.
+            </p>
+
+            <!-- Sliding scale tiers -->
+            <div class="discount-tiers">
+              <div class="tier">
+                <div class="tier-pct">5%</div>
+                <div class="tier-info">
+                  <div class="tier-range">Off labor — repairs from $100 to $299</div>
+                  <div class="tier-desc">Applies to labor portion of qualifying repairs in this range</div>
+                </div>
+              </div>
+              <div class="tier">
+                <div class="tier-pct">7%</div>
+                <div class="tier-info">
+                  <div class="tier-range">Off labor — repairs from $300 to $599</div>
+                  <div class="tier-desc">Applies to labor portion of qualifying repairs in this range</div>
+                </div>
+              </div>
+              <div class="tier">
+                <div class="tier-pct">10%</div>
+                <div class="tier-info">
+                  <div class="tier-range">Off labor — repairs $600 and up</div>
+                  <div class="tier-desc">Best rate — applies to labor on larger qualifying repairs</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Special groups -->
+            <div class="coupon-special">
+              <strong>Veterans, students, teachers, first responders, and BYU / UVU students</strong><br>
+              Ask about additional courtesy savings when you mention Captain Kirk.
+            </div>
+
+            <!-- CTA button -->
+            <div class="coupon-cta-wrap">
+              <button class="btn-coupon" onclick="claimDiscount()">
+                &#127914;&nbsp; Claim Captain Kirk Discount
+              </button>
+            </div>
+            <p class="coupon-note">Clicking scrolls to the appointment form and auto-fills your referral code.</p>
+            <p class="coupon-tracking-note">This helps us know which customers came through the website.</p>
+
+          </div><!-- /coupon-body -->
+
+          <!-- Code strip -->
+          <div class="coupon-code-strip">
+            <span class="coupon-code-label">Code word</span>
+            <span class="coupon-code">CAPTAIN KIRK</span>
+            <span class="coupon-code-label" style="font-size:0.63rem; color:#6b7280">Must mention before repair approval</span>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="coupon-disclaimer">
+            <p>
+              Discount applies to labor only unless approved by Bradford Automotive. Cannot be combined with other offers. Must mention code word <strong>Captain Kirk</strong> before approval of repair. Final discount subject to shop approval.
+            </p>
+          </div>
+
+        </div><!-- /coupon -->
+      </div><!-- /coupon-outer -->
+    </div><!-- /coupon-wrap -->
+  </div>
+</section>
+
+<!-- APPOINTMENT FORM -->
+<section id="appointment">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-eye">Schedule Service</span>
+      <h2 class="sec-title">Request an Appointment</h2>
+      <p class="sec-sub">Fill out the form and we'll follow up to confirm your visit.</p>
+    </div>
+    <div class="form-wrap">
+      <div class="form-note">
+        &#128222;&nbsp; Prefer to reach us directly?
+        Call <a href="tel:8013777587">(801) 377-7587</a> or
+        <a href="sms:8013777587">send a text</a>.
+        This form opens your email app with a pre-filled message to our shop.
+      </div>
+
+      <!--
+        FORM NOTES:
+        - Submitting opens the user's email client with a pre-filled message.
+        - No backend or server required.
+        - REPLACE "shop@bradfordautomotive.com" below with the actual shop email.
+        - To add a real backend later: remove the onsubmit handler, add
+          action="/your-endpoint" method="POST" to the <form> element, and
+          delete the submitForm() JS function below.
+      -->
+      <form id="appt-form" onsubmit="submitForm(event)" novalidate>
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" name="name" placeholder="John Smith" required>
+          </div>
+
+          <div class="form-field">
+            <label for="f-phone">Phone Number</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="(801) 555-1234" required>
+          </div>
+
+          <div class="form-field full">
+            <label for="f-email">Email Address</label>
+            <input type="email" id="f-email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-field full">
+            <label for="f-vehicle">Vehicle Year / Make / Model</label>
+            <input type="text" id="f-vehicle" name="vehicle"
+              placeholder="e.g. 2015 Toyota Camry" required>
+          </div>
+
+          <div class="form-field full">
+            <label for="f-issue">What do you need help with?</label>
+            <textarea id="f-issue" name="issue"
+              placeholder="Describe the issue or service you need..." required></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="f-datetime">Preferred Day &amp; Time</label>
+            <input type="text" id="f-datetime" name="datetime"
+              placeholder="e.g. Monday morning, or any afternoon this week">
+          </div>
+
+          <!--
+            REFERRAL CODE FIELD
+            - Pre-filled with "Captain Kirk" when the discount CTA is clicked.
+            - Included in the mailto: body so the shop can identify website leads.
+            - Keeping it visible confirms the discount code to the customer.
+            - To hide it: add style="display:none" to this .form-field div.
+          -->
+          <div class="form-field full" id="referral-field-wrap">
+            <label for="f-referral">
+              Referral Code <span class="label-opt">(optional)</span>
+            </label>
+            <input type="text" id="f-referral" name="referral"
+              placeholder="e.g. Captain Kirk">
+            <span class="referral-hint">
+              Have a discount code? Enter it here — it will be included with your appointment request.
+            </span>
+          </div>
+
+        </div><!-- /form-grid -->
+
+        <button type="submit" class="btn-submit">
+          Send Appointment Request &nbsp;&#10148;
+        </button>
+
+        <p class="form-disclaimer">
+          Submitting opens your email app with a pre-filled message. No data is stored on this website.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+
+      <div class="ft-col">
+        <div class="ft-brand">Bradford Automotive &amp; Sons</div>
+        <p class="ft-tag">Serving Provo, Utah since 1983.<br>Honest, family-run auto repair.</p>
+      </div>
+
+      <div class="ft-col">
+        <div class="ft-col-title">Contact</div>
+        <!-- REPLACE phone if it changes -->
+        <a href="tel:8013777587">(801) 377-7587 — Call</a>
+        <a href="sms:8013777587">(801) 377-7587 — Text</a>
+      </div>
+
+      <div class="ft-col">
+        <div class="ft-col-title">Location</div>
+        <!-- REPLACE address if it changes -->
+        <a href="https://maps.google.com/?q=816+N+700+E+Provo+UT+84606"
+           target="_blank" rel="noopener">
+          816 N 700 E<br>Provo, UT 84606
+        </a>
+        <a class="ft-directions"
+           href="https://maps.google.com/?q=816+N+700+E+Provo+UT+84606"
+           target="_blank" rel="noopener">
+          &#128205; Get Directions
+        </a>
+      </div>
+
+      <div class="ft-col">
+        <div class="ft-col-title">Hours</div>
+        <!--
+          REPLACE these placeholder hours with actual shop hours
+          before publishing. Call the shop to verify.
+        -->
+        <p>Mon &ndash; Fri: 8:00 AM &ndash; 5:30 PM</p>
+        <p>Saturday: By appointment</p>
+        <p>Sunday: Closed</p>
+        <p class="ft-hours-note">Call to confirm current hours.</p>
+      </div>
+
+    </div>
+    <div class="ft-copy">
+      &copy; <span id="yr"></span> Bradford Automotive and Sons
+      &nbsp;&middot;&nbsp; 816 N 700 E, Provo, UT 84606
+      &nbsp;&middot;&nbsp; (801) 377-7587
+    </div>
+  </div>
+</footer>
+
+<script>
+// ================================================================
+// BUSINESS CONSTANTS
+// Edit these values to update phone, address, email, etc. site-wide.
+// ================================================================
+const BIZ = {
+  name:        "Bradford Automotive and Sons",
+  address:     "816 N 700 E, Provo, UT 84606",
+  phone:       "8013777587",           // digits only — used in tel:/sms: links
+  phoneDisplay:"(801) 377-7587",       // formatted for display
+  founded:     "1983",
+  mapsUrl:     "https://maps.google.com/?q=816+N+700+E+Provo+UT+84606",
+};
+
+// ================================================================
+// SHOP EMAIL — REPLACE with the actual shop email before publishing
+// ================================================================
+const SHOP_EMAIL = "shop@bradfordautomotive.com"; // <-- REPLACE THIS
+
+// ================================================================
+// FORM SUBMISSION — builds a mailto: link with all form values
+// ================================================================
+function submitForm(e) {
+  e.preventDefault();
+  const name     = document.getElementById('f-name').value.trim();
+  const phone    = document.getElementById('f-phone').value.trim();
+  const email    = document.getElementById('f-email').value.trim();
+  const vehicle  = document.getElementById('f-vehicle').value.trim();
+  const issue    = document.getElementById('f-issue').value.trim();
+  const datetime = document.getElementById('f-datetime').value.trim() || 'Not specified';
+  const referral = document.getElementById('f-referral').value.trim();
+
+  if (!name || !phone || !email || !vehicle || !issue) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  const referralLine = referral
+    ? `Referral Code: ${referral}\nNote: Customer mentioned "${referral}" — apply discount if eligible.`
+    : 'Referral Code: None';
+
+  const subject = encodeURIComponent(
+    `Appointment Request — ${vehicle} — Bradford Automotive`
+  );
+  const body = encodeURIComponent(
+`Appointment Request — Bradford Automotive and Sons
+====================================================
+
+Name:           ${name}
+Phone:          ${phone}
+Email:          ${email}
+Vehicle:        ${vehicle}
+Preferred Time: ${datetime}
+
+What they need help with:
+${issue}
+
+${referralLine}
+
+----
+Submitted via the Bradford Automotive website.`
+  );
+
+  window.location.href = `mailto:${SHOP_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+// ================================================================
+// CAPTAIN KIRK DISCOUNT — scroll to form and auto-fill referral code
+// ================================================================
+function claimDiscount() {
+  const field = document.getElementById('f-referral');
+  if (field) {
+    field.value = 'Captain Kirk';
+    field.classList.add('referral-active');
+    setTimeout(() => field.classList.remove('referral-active'), 3000);
+  }
+  document.getElementById('appointment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Footer copyright year
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
